@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · AsyncIO, Visualized</title>
+<meta name="description" content="Every API from the tutorial and the three classic bugs.">
+<meta property="og:title" content="Cheat sheet · AsyncIO, Visualized">
+<meta property="og:description" content="Every API from the tutorial and the three classic bugs.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top sub band">
+  <div class="wrap">
+    <a class="brand" href="index.html">AsyncIO, visualized</a>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html">Timeline lab</a><a href="playground.html">Playground</a><a href="errors.html">Errors lab</a><a href="choose.html">Pick a tool</a><a href="quiz.html">Quiz</a><a href="cheatsheet.html" aria-current="page">Cheat sheet</a></nav>
+  </div>
+</header>
+<main>
+<section class="band alt" id="cheatsheet">
+  <div class="wrap">
+    <h1 class="ph">Cheat sheet</h1>
+    <p class="lede">The whole API from the tutorial, in the order you will need it.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Code</th><th>What it does</th><th>Watch out for</th></tr></thead>
+      <tbody id="cheat"></tbody>
+    </table>
+    </div>
+    <div class="pit">
+      <div class="card"><h3>Forgetting to await</h3><p>No error. Tasks never finish, and <code>asyncio.run</code> cancels them when <code>main()</code> returns. Try the <a href="playground.html#forgot-await">forgot await example</a> in the playground.</p></div>
+      <div class="card"><h3>Ending before tasks finish</h3><p>No error either. If <code>main()</code> moves on without awaiting a task, its result is simply missing. Await everything you start.</p></div>
+      <div class="card"><h3>Blocking the loop</h3><p><code>time.sleep</code>, <code>requests.get</code> or heavy maths inside <code>async def</code> stops every task. Use async libraries, <code>to_thread</code>, or <code>asyncio.run(main(), debug=True)</code> to spot slow steps.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <nav class="pager" aria-label="Learning path"><a href="quiz.html"><small>Previous</small><b>Quiz</b></a></nav>
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Visualizer timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/cheatsheet.js"></script>
+</body>
+</html>

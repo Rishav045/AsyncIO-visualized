@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key ideas · AsyncIO, Visualized</title>
+<meta name="description" content="The five stages of a coroutine and the vocabulary that trips people up.">
+<meta property="og:title" content="Key ideas · AsyncIO, Visualized">
+<meta property="og:description" content="The five stages of a coroutine and the vocabulary that trips people up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top sub band">
+  <div class="wrap">
+    <a class="brand" href="index.html">AsyncIO, visualized</a>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html" aria-current="page">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html">Timeline lab</a><a href="playground.html">Playground</a><a href="errors.html">Errors lab</a><a href="choose.html">Pick a tool</a><a href="quiz.html">Quiz</a><a href="cheatsheet.html">Cheat sheet</a></nav>
+  </div>
+</header>
+<main>
+<section class="band alt" id="ideas">
+  <div class="wrap">
+    <h1 class="ph">A coroutine's life in five stops</h1>
+    <p class="lede">Most asyncio confusion comes from mixing up these stages. Nothing runs until something is scheduled on the event loop, and nothing else runs until the current code reaches an <code>await</code>.</p>
+    <div class="pipe">
+      <div class="st5"><code>async def fetch_data(n):</code><h3>Coroutine function</h3><p>Defining it runs nothing. It is a recipe.</p></div>
+      <div class="st5"><code>fetch_data(1)</code><h3>Coroutine object</h3><p>Calling it creates an awaitable object. The body has not run, and nothing is scheduled.</p></div>
+      <div class="st5 hot"><code>asyncio.create_task(c)</code><h3>Task on the loop</h3><p>Wraps the coroutine and puts it on the ready queue. It starts when the loop gets control.</p></div>
+      <div class="st5"><code>await task</code><h3>Suspend and wait</h3><p>Pauses the current coroutine and hands control to the loop, which runs whatever else is ready.</p></div>
+      <div class="st5"><code>result = await task</code><h3>Result</h3><p>When the task returns, the waiter wakes up with its value. Awaiting a finished task returns it instantly.</p></div>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Event loop</h3><p>The scheduler. It keeps a first-in, first-out queue of ready tasks, runs one until it hits an <code>await</code>, then picks the next. <code>asyncio.run(main())</code> starts it and closes it.</p></div>
+      <div class="card"><h3>Cooperative multitasking</h3><p>One thread, one process. Tasks give up control only at <code>await</code>. A task that never awaits, like one calling <code>time.sleep()</code>, freezes everything.</p></div>
+      <div class="card"><h3>Awaitables</h3><p>Coroutines, Tasks and Futures. Only these can follow <code>await</code>. A Future is a low-level promise of a result; Tasks are Futures that also run a coroutine.</p></div>
+      <div class="card"><h3>IO-bound vs CPU-bound</h3><p>asyncio helps when code waits on networks, databases or files. Heavy computation never waits, so it needs extra processes instead.</p></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Synchronous is a sandwich counter</h3><p>Your sandwich is made start to finish before the next customer is served. Total time is the sum of every order.</p></div>
+      <div class="card"><h3>Concurrent is a burger counter</h3><p>The cashier takes your order and serves the next person while your food cooks. Total time is close to the longest order. It is not faster work, just no idle waiting.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <nav class="pager" aria-label="Learning path"><a href="index.html"><small>Previous</small><b>Home</b></a><a class="nx" href="visualizer.html"><small>Next</small><b>Event loop</b></a></nav>
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Visualizer timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+</body>
+</html>

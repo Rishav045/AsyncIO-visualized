@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline lab · AsyncIO, Visualized</title>
+<meta name="description" content="Pick tasks and a strategy, and see how long it takes and why.">
+<meta property="og:title" content="Timeline lab · AsyncIO, Visualized">
+<meta property="og:description" content="Pick tasks and a strategy, and see how long it takes and why.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top sub band">
+  <div class="wrap">
+    <a class="brand" href="index.html">AsyncIO, visualized</a>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html" aria-current="page">Timeline lab</a><a href="playground.html">Playground</a><a href="errors.html">Errors lab</a><a href="choose.html">Pick a tool</a><a href="quiz.html">Quiz</a><a href="cheatsheet.html">Cheat sheet</a></nav>
+  </div>
+</header>
+<main>
+<section class="band" id="timeline">
+  <div class="wrap">
+    <h1 class="ph">Timeline lab: how long will it take?</h1>
+    <p class="lede">Set up some tasks, pick a strategy, and see when each one runs. The scale is the fully sequential time, so empty space on the right is time saved.</p>
+    <div class="lab">
+      <div class="ctl">
+        <div>
+          <h3>Kind of work</h3>
+          <div class="seg" id="tl-kind"><button aria-pressed="true" data-v="io">Waiting on IO</button><button aria-pressed="false" data-v="cpu">CPU calculation</button></div>
+        </div>
+        <div>
+          <h3>Tasks (seconds each)</h3>
+          <div class="tasklist" id="tl-tasks"></div>
+          <div class="seg" style="margin-top:10px"><button id="tl-add">Add task</button><button data-preset="corey">1 s and 2 s</button><button data-preset="many">8 downloads</button></div>
+        </div>
+        <div>
+          <h3>Strategy</h3>
+          <div class="radio" id="tl-strat"></div>
+        </div>
+        <div id="tl-limitbox">
+          <h3><label for="tl-limit">Limit: <span id="tl-limitv">2</span> at a time</label></h3>
+          <input type="range" id="tl-limit" min="1" max="8" value="2">
+        </div>
+      </div>
+      <div class="panel" style="padding:16px">
+        <div class="result"><div class="big" id="tl-total">2.0 s</div><div id="tl-sub" class="status"></div></div>
+        <div id="tl-gantt"></div>
+        <p class="why" id="tl-why"></p>
+        <pre class="out" id="tl-code"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <nav class="pager" aria-label="Learning path"><a href="visualizer.html"><small>Previous</small><b>Event loop</b></a><a class="nx" href="playground.html"><small>Next</small><b>Playground</b></a></nav>
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Visualizer timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/timeline.js"></script>
+</body>
+</html>

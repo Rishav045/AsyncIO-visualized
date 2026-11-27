@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsyncIO, Visualized</title>
+<meta name="description" content="Learn Python asyncio visually: step through the event loop, run real asyncio code in your browser, and test yourself.">
+<meta property="og:title" content="AsyncIO, Visualized">
+<meta property="og:description" content="Learn Python asyncio visually: step through the event loop, run real asyncio code in your browser, and test yourself.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top band" style="padding-bottom:0">
+  <div class="wrap">
+    <h1>AsyncIO, visualized</h1>
+    <p>Step through Python's event loop one line at a time, run real asyncio code in your browser, then test yourself. Built on the examples from Corey Schafer's AsyncIO tutorial.</p>
+    <div class="cta"><a class="btn primary" href="concepts.html">Start with the key ideas</a><a class="btn" href="visualizer.html">Open the visualizer</a></div>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html">Timeline lab</a><a href="playground.html">Playground</a><a href="errors.html">Errors lab</a><a href="choose.html">Pick a tool</a><a href="quiz.html">Quiz</a><a href="cheatsheet.html">Cheat sheet</a></nav>
+  </div>
+</header>
+<main>
+<section class="band" aria-label="The event loop at a glance">
+  <div class="wrap homegrid">
+    <div class="panel">
+      <div class="machine">
+        <div class="mtop"><div><b style="font-size:18px">Event loop</b> <span class="pill running">Running</span></div><div class="clock"><small>t =</small>0.0 s</div></div>
+        <div class="row2">
+          <div class="zone runz on"><label>Running now</label><div class="chips"><div class="chip"><b>task2</b><small>running fetch_data(2)</small></div></div></div>
+          <div class="zone"><label>Ready queue (first in, first out)</label><div class="chips"><span class="empty">Empty</span></div></div>
+        </div>
+        <div class="row2">
+          <div class="zone"><label>Suspended at an await</label><div class="chips"><div class="chip"><b>main()</b><small>waiting for task1</small></div><div class="chip"><b>task1</b><small>waiting on asyncio.sleep(1)</small></div></div></div>
+          <div class="zone"><label>Background IO</label><div class="timer"><b class="mono" style="font-size:12.5px">asyncio.sleep(1)</b><span>1.0 s left</span><div class="bar"><i style="width:4%"></i></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>One thread, one task at a time</h2>
+      <p class="lede" style="margin-bottom:14px">This is Example 3 a moment after it starts. task1 has started its 1-second sleep and handed control back, so the loop is now running task2. <a href="visualizer.html#example-3">Step through it yourself</a>.</p>
+      <ul class="learn">
+        <li>Why awaiting coroutines one by one is no faster than plain code</li>
+        <li>How <code>create_task</code>, <code>gather</code> and <code>TaskGroup</code> make waits overlap</li>
+        <li>What a blocking call does to every other task</li>
+        <li>When to reach for threads or processes instead</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="band alt" aria-label="Learning path">
+  <div class="wrap">
+    <h2>The learning path</h2>
+    <p class="lede">Eight short stops. Go in order the first time, then jump straight to the one you need.</p>
+    <div class="mods"><a class="mod first" href="concepts.html"><small>Step 1</small><b>Key ideas</b><span>The five stages of a coroutine and the vocabulary that trips people up.</span></a><a class="mod" href="visualizer.html"><small>Step 2</small><b>Event loop</b><span>Step through Corey's seven examples and watch the ready queue, timers and output.</span></a><a class="mod" href="timeline.html"><small>Step 3</small><b>Timeline lab</b><span>Pick tasks and a strategy, and see how long it takes and why.</span></a><a class="mod" href="playground.html"><small>Step 4</small><b>Playground</b><span>Edit and run real asyncio code in your browser, with timestamps on every print.</span></a><a class="mod" href="errors.html"><small>Step 5</small><b>Errors lab</b><span>Make a task fail and compare gather with TaskGroup.</span></a><a class="mod" href="choose.html"><small>Step 6</small><b>Pick a tool</b><span>asyncio, threads or processes? Two questions and a code template.</span></a><a class="mod" href="quiz.html"><small>Step 7</small><b>Quiz</b><span>Eight predict-the-output questions, each linked to its walkthrough.</span></a><a class="mod" href="cheatsheet.html"><small>Step 8</small><b>Cheat sheet</b><span>Every API from the tutorial and the three classic bugs.</span></a></div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Visualizer timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+</body>
+</html>

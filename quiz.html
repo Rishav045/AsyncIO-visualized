@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · AsyncIO, Visualized</title>
+<meta name="description" content="Eight predict-the-output questions, each linked to its walkthrough.">
+<meta property="og:title" content="Quiz · AsyncIO, Visualized">
+<meta property="og:description" content="Eight predict-the-output questions, each linked to its walkthrough.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top sub band">
+  <div class="wrap">
+    <a class="brand" href="index.html">AsyncIO, visualized</a>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html">Timeline lab</a><a href="playground.html">Playground</a><a href="errors.html">Errors lab</a><a href="choose.html">Pick a tool</a><a href="quiz.html" aria-current="page">Quiz</a><a href="cheatsheet.html">Cheat sheet</a></nav>
+  </div>
+</header>
+<main>
+<section class="band" id="quiz">
+  <div class="wrap">
+    <h1 class="ph">Predict the output</h1>
+    <p class="lede">Commit to an answer before you click. Each explanation links to the step-by-step version.</p>
+    <div class="score" id="score"></div>
+    <div class="qgrid" id="qgrid"></div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <nav class="pager" aria-label="Learning path"><a href="choose.html"><small>Previous</small><b>Pick a tool</b></a><a class="nx" href="cheatsheet.html"><small>Next</small><b>Cheat sheet</b></a></nav>
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Visualizer timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/quiz.js"></script>
+</body>
+</html>

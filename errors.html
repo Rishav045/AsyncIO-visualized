@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors lab · AsyncIO, Visualized</title>
+<meta name="description" content="Make a task fail and compare gather with TaskGroup.">
+<meta property="og:title" content="Errors lab · AsyncIO, Visualized">
+<meta property="og:description" content="Make a task fail and compare gather with TaskGroup.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top sub band">
+  <div class="wrap">
+    <a class="brand" href="index.html">AsyncIO, visualized</a>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html">Timeline lab</a><a href="playground.html">Playground</a><a href="errors.html" aria-current="page">Errors lab</a><a href="choose.html">Pick a tool</a><a href="quiz.html">Quiz</a><a href="cheatsheet.html">Cheat sheet</a></nav>
+  </div>
+</header>
+<main>
+<section class="band" id="errors">
+  <div class="wrap">
+    <h1 class="ph">Errors lab: gather vs TaskGroup</h1>
+    <p class="lede">Three tasks take 1, 2 and 3 seconds. Make one of them fail and compare what each tool does with the others. This is the real difference between them.</p>
+    <div class="lab">
+      <div class="ctl">
+        <div><h3>Run them with</h3><div class="radio" id="er-strat"></div></div>
+        <div><h3>Which task raises an error?</h3><div class="seg" id="er-fail"><button aria-pressed="false" data-v="-1">None</button><button aria-pressed="false" data-v="0">A (1 s)</button><button aria-pressed="true" data-v="1">B (2 s)</button><button aria-pressed="false" data-v="2">C (3 s)</button></div></div>
+      </div>
+      <div class="panel" style="padding:16px">
+        <div class="result"><div class="big" id="er-when"></div><div class="status" id="er-whensub"></div></div>
+        <div id="er-gantt"></div>
+        <pre class="out" id="er-out"></pre>
+        <p class="why" id="er-why"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <nav class="pager" aria-label="Learning path"><a href="playground.html"><small>Previous</small><b>Playground</b></a><a class="nx" href="choose.html"><small>Next</small><b>Pick a tool</b></a></nav>
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Visualizer timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/errors.js"></script>
+</body>
+</html>

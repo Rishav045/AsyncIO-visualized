@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a tool · AsyncIO, Visualized</title>
+<meta name="description" content="asyncio, threads or processes? Two questions and a code template.">
+<meta property="og:title" content="Pick a tool · AsyncIO, Visualized">
+<meta property="og:description" content="asyncio, threads or processes? Two questions and a code template.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top sub band">
+  <div class="wrap">
+    <a class="brand" href="index.html">AsyncIO, visualized</a>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html">Timeline lab</a><a href="playground.html">Playground</a><a href="errors.html">Errors lab</a><a href="choose.html" aria-current="page">Pick a tool</a><a href="quiz.html">Quiz</a><a href="cheatsheet.html">Cheat sheet</a></nav>
+  </div>
+</header>
+<main>
+<section class="band alt" id="choose">
+  <div class="wrap">
+    <h1 class="ph">Pick the right tool</h1>
+    <p class="lede">Corey's rule: asyncio for IO when async libraries exist, threads as the fallback for blocking IO, processes for CPU work. Answer two questions.</p>
+    <div class="dec">
+      <div>
+        <div class="dstep"><p>What does your code spend its time on?</p><div class="seg" id="d1"><button aria-pressed="true" data-v="io">Waiting on network, disk or a database</button><button aria-pressed="false" data-v="cpu">Heavy calculation</button><button aria-pressed="false" data-v="unsure">Not sure</button></div></div>
+        <div class="dstep" id="d2box"><p>Is there an async library for it?</p><div class="seg" id="d2"><button aria-pressed="true" data-v="yes">Yes (httpx, aiofiles, async DB driver)</button><button aria-pressed="false" data-v="no">No, only a blocking one (requests)</button></div></div>
+        <div class="dstep"><p>How many jobs at once?</p><div class="seg" id="d3"><button aria-pressed="true" data-v="few">A handful</button><button aria-pressed="false" data-v="many">Hundreds or thousands</button></div></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <nav class="pager" aria-label="Learning path"><a href="errors.html"><small>Previous</small><b>Errors lab</b></a><a class="nx" href="quiz.html"><small>Next</small><b>Quiz</b></a></nav>
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Visualizer timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/choose.js"></script>
+</body>
+</html>

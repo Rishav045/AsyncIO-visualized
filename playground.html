@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground · AsyncIO, Visualized</title>
+<meta name="description" content="Edit and run real asyncio code in your browser, with timestamps on every print.">
+<meta property="og:title" content="Playground · AsyncIO, Visualized">
+<meta property="og:description" content="Edit and run real asyncio code in your browser, with timestamps on every print.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top sub band">
+  <div class="wrap">
+    <a class="brand" href="index.html">AsyncIO, visualized</a>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html">Timeline lab</a><a href="playground.html" aria-current="page">Playground</a><a href="errors.html">Errors lab</a><a href="choose.html">Pick a tool</a><a href="quiz.html">Quiz</a><a href="cheatsheet.html">Cheat sheet</a></nav>
+  </div>
+</header>
+<main>
+<section class="band alt" id="playground">
+  <div class="wrap">
+    <h1 class="ph">Playground: run real asyncio</h1>
+    <p class="lede">This is real Python 3.12 running in your browser (Pyodide). Pick an example, change it, and run it. Each printed line shows the second it appeared, so you can see what overlapped.</p>
+    <div class="pbar">
+      <select id="pg-preset" aria-label="Example to load"></select>
+      <button class="btn primary" id="pg-run"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>Run</button>
+      <button class="btn" id="pg-stop" disabled>Stop</button>
+      <button class="btn" id="pg-reset">Reset code</button>
+      <span class="status" id="pg-status">Python starts on the first run (about 14 MB, bundled with this site).</span>
+    </div>
+    <div class="edit">
+      <div class="panel">
+        <div class="phead"><span>main.py</span><small>Ctrl + Enter to run</small></div>
+        <textarea class="editor" id="pg-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code"></textarea>
+      </div>
+      <div class="panel">
+        <div class="phead"><span>Output</span><small id="pg-time"></small></div>
+        <div class="strip" id="pg-strip" aria-hidden="true"></div>
+        <pre class="console" id="pg-out" style="max-height:380px;min-height:280px;margin-top:22px">Press Run to see the output here.</pre>
+      </div>
+    </div>
+    <p class="note">The browser has no threads or processes, so <code>asyncio.to_thread</code> and <code>ProcessPoolExecutor</code> (Example 6) only work in the visualizer above. <code>asyncio.run()</code> is adapted to the browser's own event loop automatically, and it still cancels unfinished tasks when <code>main()</code> returns.</p>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <nav class="pager" aria-label="Learning path"><a href="timeline.html"><small>Previous</small><b>Timeline lab</b></a><a class="nx" href="errors.html"><small>Next</small><b>Errors lab</b></a></nav>
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Visualizer timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/playground.js"></script>
+</body>
+</html>
