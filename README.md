@@ -20,11 +20,12 @@ That's why it can be hosted for free on GitHub Pages or Vercel.
 | `choose.html` | Pick asyncio, threads or processes |
 | `quiz.html` | 8 predict-the-output questions |
 | `cheatsheet.html` | API cheat sheet and common pitfalls |
+| `practices.html` | Best practices: task-order labs, production habits for asyncio and pools, anti-patterns |
 
 ```
 asyncio-visualized/
 ├── index.html            ← home page (must stay at the top level)
-├── concepts.html … cheatsheet.html
+├── concepts.html … practices.html
 ├── assets/
 │   ├── css/style.css     ← shared styles for every page
 │   ├── favicon.svg
@@ -33,7 +34,7 @@ asyncio-visualized/
 │       ├── visualizer.js     ← example programs + event-loop simulator
 │       ├── playground.js     ← editor and presets
 │       ├── pyodide-worker.js ← runs Python in a background thread
-│       └── timeline.js, errors.js, choose.js, quiz.js, cheatsheet.js
+│       └── timeline.js, errors.js, choose.js, quiz.js, cheatsheet.js, practices.js
 │   └── pyodide/          ← Python for the playground (Pyodide 0.26.4, about 14 MB)
 ├── serve.py              ← local preview server (python serve.py)
 ├── vercel.json           ← Vercel setting: serve /quiz as well as /quiz.html

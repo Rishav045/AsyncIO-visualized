@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best practices · AsyncIO, Visualized</title>
+<meta name="description" content="Task order, CPU work on the loop, and the habits that keep asyncio, threads and process pools healthy in production.">
+<meta property="og:title" content="Best practices · AsyncIO, Visualized">
+<meta property="og:description" content="Task order, CPU work on the loop, and the habits that keep asyncio, threads and process pools healthy in production.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top sub band">
+  <div class="wrap">
+    <a class="brand" href="index.html">AsyncIO, visualized</a>
+    <nav class="nav" aria-label="Sections"><a href="concepts.html">Key ideas</a><a href="visualizer.html">Event loop</a><a href="timeline.html">Timeline lab</a><a href="playground.html">Playground</a><a href="errors.html">Errors lab</a><a href="choose.html">Pick a tool</a><a href="quiz.html">Quiz</a><a href="cheatsheet.html">Cheat sheet</a><a href="practices.html" aria-current="page">Best practices</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="band" id="order">
+  <div class="wrap">
+    <h1 class="ph">Best practices for production</h1>
+    <p class="lede">Tasks overlap only if they exist at the same time, and the loop can switch only at an <code>await</code>. Most production rules follow from those two facts. Start with the two labs, then use the checklists below.</p>
+
+    <h2>1. Task order and dependencies</h2>
+    <p class="lede"><code>fetch_data(n)</code> sleeps n seconds. <code>main</code> runs top to bottom, and each <code>await</code> pauses it on that line, so a task created after an await cannot start early.</p>
+    <div class="lab">
+      <div class="ctl">
+        <div>
+          <h3>When is task3 created?</h3>
+          <div class="seg" id="oa"><button aria-pressed="true" data-v="late">After awaiting task1 and task2</button><button aria-pressed="false" data-v="early">Up front, with the others</button><button aria-pressed="false" data-v="rev">Up front, shortest first</button></div>
+        </div>
+        <ul class="learn">
+          <li>Create every independent task first, so they all overlap.</li>
+          <li>Create a dependent task only after the results it needs are ready.</li>
+          <li>Don't sort tasks longest-first: for IO work all of them start at t&nbsp;&asymp;&nbsp;0 anyway.</li>
+        </ul>
+      </div>
+      <div class="panel" style="padding:16px">
+        <div class="result"><div class="big" id="oa-total">13 s</div><div class="status" id="oa-sub"></div></div>
+        <div id="oa-gantt"></div>
+        <div class="legend"><span><i></i>Waiting on IO</span><span><i class="idle"></i>Not created yet</span></div>
+        <p class="why" id="oa-why"></p>
+        <pre class="out" id="oa-code"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="cpu">
+  <div class="wrap">
+    <h2>2. CPU work before the first await</h2>
+    <p class="lede">asyncio is one thread and cooperative. A task crunching numbers with no <code>await</code> freezes every other task, timer and network reply. Reordering only changes when the others <em>start</em>, not when they can finish.</p>
+    <div class="lab">
+      <div class="ctl">
+        <div>
+          <h3>Scenario</h3>
+          <div class="seg" id="ob"><button aria-pressed="true" data-v="heavy">gather(heavy(), io())</button><button aria-pressed="false" data-v="io">gather(io(), heavy())</button><button aria-pressed="false" data-v="thread">heavy uses to_thread</button></div>
+        </div>
+        <pre class="out">def crunch(sec):          # pure CPU, no await
+    end = time.time() + sec
+    while time.time() &lt; end:
+        pass
+
+async def io():
+    await asyncio.sleep(1)   # should take 1 s</pre>
+      </div>
+      <div class="panel" style="padding:16px">
+        <div class="result"><div class="big" id="ob-total">4 s</div><div class="status" id="ob-sub"></div></div>
+        <div id="ob-gantt"></div>
+        <div class="legend"><span><i class="cpu"></i>Running on the loop (CPU)</span><span><i></i>Waiting on IO</span><span><i class="block"></i>Ready, but the loop is busy</span><span><i class="thread"></i>In a worker thread</span></div>
+        <p class="why" id="ob-why"></p>
+        <pre class="out" id="ob-code"></pre>
+      </div>
+    </div>
+    <p class="note">Because of the GIL, <code>to_thread</code> keeps the loop free but doesn't make pure-Python crunching faster. For real CPU parallelism use a process pool (section 5).</p>
+  </div>
+</section>
+
+<section class="band" id="model">
+  <div class="wrap">
+    <h2>3. Choose the model first</h2>
+    <p class="lede">Quick test: CPU near 100% on one core means CPU-bound; CPU idle while you wait means IO-bound. <a href="choose.html">Pick a tool</a> walks you through it.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Workload</th><th>Use</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Many IO waits (HTTP, DB, LLM APIs), async libraries exist</td><td>asyncio</td><td>Thousands of waits on one thread, little overhead</td></tr>
+        <tr><td>IO through blocking libraries (boto3, <code>requests</code>, old DB drivers)</td><td><code>asyncio.to_thread</code> / ThreadPoolExecutor</td><td>Threads release the GIL while waiting</td></tr>
+        <tr><td>CPU-heavy pure Python</td><td>ProcessPoolExecutor</td><td>Separate processes avoid the GIL</td></tr>
+        <tr><td>numpy, pandas, torch heavy ops</td><td>Often threads are enough</td><td>Their C code releases the GIL</td></tr>
+        <tr><td>Async service with some CPU or blocking calls</td><td>asyncio + executors</td><td>The loop for IO, executors for the rest</td></tr>
+        <tr><td>Long jobs that shouldn't run inside a web request</td><td>Task queue (Celery, RQ, Arq)</td><td>Survives restarts, retries, scales separately</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="asyncio">
+  <div class="wrap">
+    <h2>4. asyncio habits</h2>
+    <p class="lede">Each card is one rule, why it matters, and the code to copy.</p>
+    <div class="bp" id="bp-async"></div>
+  </div>
+</section>
+
+<section class="band" id="pools">
+  <div class="wrap">
+    <h2>5. Pools: threads, processes, connections</h2>
+    <p class="lede">Threads for blocking IO, processes for pure-Python CPU work, and one shared connection pool per service.</p>
+    <div class="bp" id="bp-pools"></div>
+    <div class="two">
+      <div class="card"><h3>When not to use a pool</h3>
+        <ul class="tight">
+          <li>The tasks are tiny, so dispatch overhead outweighs the work.</li>
+          <li>The work is already vectorized in numpy or torch.</li>
+          <li>It's a web service: scale CPU with server workers (<code>uvicorn --workers N</code>, gunicorn) or a job queue.</li>
+          <li>It's GPU-bound: batch requests instead; processes fighting over one GPU slow it down.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>New in Python 3.13 / 3.14</h3>
+        <ul class="tight">
+          <li><b>Free-threaded Python</b> (no GIL) is an optional build, officially supported from 3.14. Threads can then run CPU work in parallel, but many C extensions don't support it yet.</li>
+          <li><b><code>InterpreterPoolExecutor</code></b> (3.14) runs tasks in sub-interpreters, each with its own GIL, inside one process.</li>
+          <li><b><code>os.process_cpu_count()</code></b> (3.13) reports the CPUs this process may use, which matters in containers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="anti">
+  <div class="wrap">
+    <h2>6. Anti-patterns to avoid</h2>
+    <p class="lede">The ten mistakes that cause most async incidents. Each links back to its rule above.</p>
+    <div class="anti" id="bp-anti"></div>
+  </div>
+</section>
+
+</main>
+<footer class="band">
+  <div class="wrap">
+    <nav class="pager" aria-label="Learning path"><a href="cheatsheet.html"><small>Previous</small><b>Cheat sheet</b></a></nav>
+    <p><strong>Credits.</strong> The examples follow Corey Schafer's video <a href="https://www.youtube.com/watch?v=oAkLSJNr5zY">Python Tutorial: AsyncIO - Complete Guide to Asynchronous Programming with Animations</a> and his code repo <a href="https://github.com/CoreyMSchafer/AsyncIO-Code-Examples">AsyncIO-Code-Examples</a>. Watch the video for the full walkthrough.</p>
+    <p>Lab timings are idealised: real runs add a few milliseconds of overhead. The playground runs Python with <a href="https://pyodide.org">Pyodide</a>.</p>
+  </div>
+</footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/practices.js"></script>
+</body>
+</html>
