@@ -228,3 +228,17 @@ h1.ph{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;marg
 .runlink{white-space:nowrap;font-weight:700}
 @media (max-width:900px){.homegrid{grid-template-columns:minmax(0,1fr)}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.mods{grid-template-columns:minmax(0,1fr)}.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1}}
+
+/* Best practices page */
+.track i.idle,.legend i.idle{background:transparent;border-style:dashed;border-color:var(--line)}
+.bp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;margin-bottom:20px}
+.bp .card{display:grid;gap:8px}
+.bp .card h3{font-size:18px;margin:0}
+.bp .out{margin:4px 0 0;white-space:pre;overflow-x:auto;overflow-wrap:normal}
+ul.tight{margin:6px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.anti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.anti .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-decoration:none;font-weight:600}
+.anti .card small{font-size:22px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.anti .card:hover,.anti .card:focus-visible{border-color:var(--ink)}
+.bp .card:target{border-color:var(--ink);box-shadow:0 0 0 3px var(--yellow)}
+.mods .mod:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
